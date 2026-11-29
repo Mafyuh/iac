@@ -25,7 +25,7 @@ terraform {
     }
     radarr = {
       source  = "devopsarr/radarr"
-      version = "2.5.0"
+      version = "2.6.0"
     }
     bitwarden-secrets = {
       source  = "bitwarden/bitwarden-secrets"
