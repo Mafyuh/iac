@@ -78,7 +78,7 @@ services:
       - caddy
 
   n8n:
-    image: ghcr.io/n8n-io/n8n:2.50.0
+    image: ghcr.io/n8n-io/n8n:2.50.7
     container_name: n8n
     volumes:
       - n8n_data:/home/node/.n8n
@@ -116,7 +116,7 @@ services:
       caddy.reverse_proxy: "{{upstreams 5678}}"
 
   sandbox-certs:
-    image: ghcr.io/n8n-io/n8n-sandbox-service-api@sha256:334724118cbc5235a73a69efa71cde50f85d1ac3b72c16785dd930d500d00a32
+    image: ghcr.io/n8n-io/n8n-sandbox-service-api@sha256:5bb9a39d40c9652836600185033becb8e2f5f4f9c8bfa115cb6db68d01329382
     container_name: sandbox-certs
     user: "0:0"
     entrypoint: ["sh", "-c"]
@@ -134,7 +134,7 @@ services:
     restart: "no"
 
   sandbox-api:
-    image: ghcr.io/n8n-io/n8n-sandbox-service-api@sha256:334724118cbc5235a73a69efa71cde50f85d1ac3b72c16785dd930d500d00a32
+    image: ghcr.io/n8n-io/n8n-sandbox-service-api@sha256:5bb9a39d40c9652836600185033becb8e2f5f4f9c8bfa115cb6db68d01329382
     container_name: sandbox-api
     depends_on:
       sandbox-certs:
@@ -157,7 +157,7 @@ services:
     restart: unless-stopped
 
   sandbox-runner-1:
-    image: ghcr.io/n8n-io/n8n-sandbox-service-runner-dind@sha256:e03ae162f9503d8c68180a1dc0539f82ba425a5d79d033e45d90f350cd6ca732
+    image: ghcr.io/n8n-io/n8n-sandbox-service-runner-dind@sha256:64c5231857bcf08e9b9adfc716c9f5a462ab1622fa540e5a3d5fded0b3fb71bf
     container_name: sandbox-runner-1
     privileged: true
     depends_on:
