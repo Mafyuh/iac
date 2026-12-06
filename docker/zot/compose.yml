@@ -20,7 +20,7 @@ services:
       - zot-credentials:/creds
 
   zot:
-    image: ghcr.io/project-zot/zot:v2.1.23
+    image: ghcr.io/project-zot/zot:v2.1.24
     container_name: zot
     restart: unless-stopped
     command: ["serve", "/etc/zot/config.json"]
