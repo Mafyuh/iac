@@ -15,7 +15,7 @@ terraform {
   required_providers {
     proxmox = {
       source  = "bpg/proxmox"
-      version = "0.124.0"
+      version = "0.125.1"
     }
     bitwarden-secrets = {
       source  = "bitwarden/bitwarden-secrets"
