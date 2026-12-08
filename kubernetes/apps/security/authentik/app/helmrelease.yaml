@@ -12,6 +12,8 @@ spec:
   values:
     global:
       env:
+        - name: AUTHENTIK_WEB__BASE_URL
+          value: "https://auth.mafyuh.io"
         - name: AUTHENTIK_POSTGRESQL__HOST
           value: "pg-cluster-primary.databases.svc.cluster.local"
         - name: AUTHENTIK_POSTGRESQL__NAME
