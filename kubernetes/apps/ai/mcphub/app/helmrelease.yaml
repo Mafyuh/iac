@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: mirror.iac.gg/samanhappy/mcphub
-              tag: 1.3.9
+              tag: 1.3.10
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
