@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/gethomepage/homepage
-              tag: v2.9.1
+              tag: v2.10.0
             env:
               TZ: America/New_York
               HOMEPAGE_ALLOWED_HOSTS: lab.${NEW_DOMAIN}
