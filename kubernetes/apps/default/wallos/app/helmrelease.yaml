@@ -16,7 +16,7 @@ spec:
           main:
             image:
               repository: mirror.iac.gg/bellamy/wallos
-              tag: 5.13.1
+              tag: 6.1.0
             env:
               TZ: America/New_York
             probes:
