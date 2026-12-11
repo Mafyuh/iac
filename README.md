@@ -148,6 +148,12 @@ Proof that you don't need expensive new equipment to run infra like mine. Mostly
 </details>
 
 <details>
+  <summary><strong>📸 Minirack</strong></summary>
+
+  <img src="https://raw.githubusercontent.com/Mafyuh/homelab-svg-assets/main/rack.jpg" width="400" alt="rack" />
+</details>
+
+<details>
   <summary><strong>Personal</strong></summary>
 
 | Name      | Device         | CPU               | RAM       | Storage   | GPU             | Purpose               |
