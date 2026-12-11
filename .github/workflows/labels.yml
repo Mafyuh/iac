@@ -8,13 +8,14 @@ on:
     paths: [".github/labels.yml"]
   schedule:
     - cron: "0 0 * * *"
-  pull_request_target:
+  pull_request:
     branches: ["main"]
 permissions:
   issues: write
 jobs:
   label-sync:
     name: Label Sync
+    if: ${{ github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,12 +33,11 @@ jobs:
       contents: read
       pull-requests: write
     runs-on: ubuntu-latest
-    if: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+    if: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository }}
     steps:
-      - name: Checkout PR branch
+      - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: ${{ github.event.pull_request.head.ref }}
           sparse-checkout: .github
       - name: Labeler
         uses: actions/labeler@v7
