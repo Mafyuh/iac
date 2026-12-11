@@ -37,3 +37,13 @@
   color: "ff9800"
 - name: type/major
   color: "f6412d"
+# Iac Bot review verdicts
+- name: review/safe
+  color: "0e8a16"
+  description: Iac Bot review verdict
+- name: review/care
+  color: "ff9800"
+  description: Iac Bot review verdict
+- name: review/hold
+  color: "d73a4a"
+  description: Iac Bot review verdict
