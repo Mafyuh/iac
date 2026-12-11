@@ -23,7 +23,7 @@ spec:
           main:
             image:
               repository: mirror.iac.gg/fnsys/dockhand
-              tag: v1.0.60@sha256:b8aed678af7563680d561db297fe513857c9adc263cc39e373c3434f0d1532e2
+              tag: v1.0.61@sha256:c6ea8aaa6e07625af5eedc4ccabd69527ae7e76e13c6afe25e38c4819cd96f80
             env:
               TZ: America/New_York
               DATA_DIR: /app/data
