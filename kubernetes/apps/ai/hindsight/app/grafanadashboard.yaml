@@ -1,0 +1,45 @@
+---
+# yaml-language-server: $schema=https://schemas.iac.gg/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: hindsight-api-service
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      grafana.internal/instance: grafana
+  datasources:
+    - datasourceName: prometheus
+      inputName: DS_PROMETHEUS
+  url: https://raw.githubusercontent.com/vectorize-io/hindsight/refs/heads/main/monitoring/grafana/dashboards/hindsight-api-service.json
+---
+# yaml-language-server: $schema=https://schemas.iac.gg/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: hindsight-llm
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      grafana.internal/instance: grafana
+  datasources:
+    - datasourceName: prometheus
+      inputName: DS_PROMETHEUS
+  url: https://raw.githubusercontent.com/vectorize-io/hindsight/refs/heads/main/monitoring/grafana/dashboards/hindsight-llm.json
+---
+# yaml-language-server: $schema=https://schemas.iac.gg/grafana.integreatly.org/grafanadashboard_v1beta1.json
+apiVersion: grafana.integreatly.org/v1beta1
+kind: GrafanaDashboard
+metadata:
+  name: hindsight-operations
+spec:
+  allowCrossNamespaceImport: true
+  instanceSelector:
+    matchLabels:
+      grafana.internal/instance: grafana
+  datasources:
+    - datasourceName: prometheus
+      inputName: DS_PROMETHEUS
+  url: https://raw.githubusercontent.com/vectorize-io/hindsight/refs/heads/main/monitoring/grafana/dashboards/hindsight-operations.json

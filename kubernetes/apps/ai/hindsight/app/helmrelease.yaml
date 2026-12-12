@@ -1,0 +1,115 @@
+---
+# yaml-language-server: $schema=https://schemas.iac.gg/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app hindsight
+spec:
+  interval: 15m
+  chartRef:
+    kind: OCIRepository
+    name: *app
+  values:
+    existingSecret: hindsight-secrets
+
+    api:
+      image:
+        repository: ghcr.io/vectorize-io/hindsight-api
+      strategy:
+        type: Recreate
+      startupProbe:
+        httpGet:
+          path: /health/live
+          port: 8888
+        periodSeconds: 10
+        failureThreshold: 60
+      resources:
+        requests:
+          cpu: 50m
+          memory: 512Mi
+        limits:
+          cpu: null
+          memory: 2Gi
+      env:
+        TZ: America/New_York
+        HINDSIGHT_API_LLM_PROVIDER: openai
+        HINDSIGHT_API_LLM_BASE_URL: http://bifrost.ai.svc.cluster.local:8080/v1
+        HINDSIGHT_API_LLM_API_KEY: bifrost
+        HINDSIGHT_API_LLM_MODEL: anthropic/claude-haiku-5-5
+        HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://10.20.10.55:11434/v1
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ollama
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: qwen3-embedding:0.6b
+        HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a search query, retrieve relevant memories that answer the query\nQuery: "
+        HINDSIGHT_API_RERANKER_PROVIDER: rrf
+        HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
+        HINDSIGHT_API_WORKER_ID: hindsight-api
+
+    controlPlane:
+      image:
+        repository: ghcr.io/vectorize-io/hindsight-control-plane
+      resources:
+        requests:
+          cpu: 25m
+          memory: 256Mi
+        limits:
+          cpu: null
+          memory: 1Gi
+
+    postgresql:
+      enabled: false
+      external:
+        host: pg-cluster-primary.databases.svc
+        port: 5432
+        database: hindsight
+        username: hindsight
+
+    gatewayApi:
+      enabled: true
+      parentRefs:
+        - name: envoy-internal
+          namespace: kube-system
+          sectionName: https
+      hostnames:
+        - "hindsight.${NEW_DOMAIN}"
+      paths:
+        - path: /
+          service: controlPlane
+        - path: /v1
+          service: api
+        - path: /mcp
+          service: api
+
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop: ["ALL"]
+      seccompProfile:
+        type: RuntimeDefault
+
+    metrics:
+      serviceMonitor:
+        enabled: true
+
+  postRenderers:
+    - kustomize:
+        patches:
+          - target:
+              kind: Deployment
+              name: hindsight-api
+            patch: |
+              - op: replace
+                path: /spec/template/spec/containers/0/env/0/valueFrom/secretKeyRef
+                value:
+                  name: pg-cluster-pguser-hindsight
+                  key: password
+              - op: replace
+                path: /spec/template/spec/containers/0/env/1
+                value:
+                  name: HINDSIGHT_API_DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: pg-cluster-pguser-hindsight
+                      key: uri

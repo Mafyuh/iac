@@ -85,6 +85,8 @@ spec:
       databases: ["mcphub"]
     - name: dockhand
       databases: ["dockhand"]
+    - name: hindsight
+      databases: ["hindsight"]
   backups:
     pgbackrest:
       configuration:
