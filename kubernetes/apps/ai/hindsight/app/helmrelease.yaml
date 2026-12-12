@@ -37,9 +37,9 @@ spec:
         HINDSIGHT_API_LLM_API_KEY: bifrost
         HINDSIGHT_API_LLM_MODEL: anthropic/claude-haiku-5-5
         HINDSIGHT_API_EMBEDDINGS_PROVIDER: openai
-        HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://10.20.10.55:11434/v1
-        HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: ollama
-        HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: qwen3-embedding:0.6b
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_BASE_URL: http://bifrost.ai.svc.cluster.local:8080/v1
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_API_KEY: bifrost
+        HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL: ollama/qwen3-embedding:0.6b
         HINDSIGHT_API_EMBEDDINGS_QUERY_PREFIX: "Instruct: Given a search query, retrieve relevant memories that answer the query\nQuery: "
         HINDSIGHT_API_RERANKER_PROVIDER: rrf
         HINDSIGHT_API_TENANT_EXTENSION: hindsight_api.extensions.builtin.tenant:ApiKeyTenantExtension
