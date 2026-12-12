@@ -21,7 +21,7 @@ resource "proxmox_virtual_environment_vm" "Ubu" {
 
   # VM Memory Settings
   memory {
-    dedicated = 16384
+    dedicated = 8192
   }
 
   # VM Network Settings
