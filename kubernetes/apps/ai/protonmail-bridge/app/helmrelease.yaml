@@ -1,0 +1,88 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/other/app-template/schemas/helmrelease-helm-v2.schema.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: &app protonmail-bridge
+spec:
+  interval: 15m
+  chartRef:
+    kind: OCIRepository
+    name: protonmail-bridge
+  values:
+    global:
+      fullnameOverride: *app
+      namespace: ai
+
+    controllers:
+      protonmail-bridge:
+        enabled: true
+        type: deployment
+        strategy: Recreate
+        replicas: 1
+
+        pod:
+          securityContext:
+            runAsUser: 1000
+            runAsGroup: 1000
+            runAsNonRoot: true
+            fsGroup: 1000
+            fsGroupChangePolicy: "OnRootMismatch"
+            sysctls:
+              - name: net.ipv4.ip_unprivileged_port_start
+                value: "0"
+
+        containers:
+          app:
+            image:
+              repository: ghcr.io/dancwilliams/protonmail-bridge-docker
+              tag: v3.27.2@sha256:3c65bc885043124cc8057ae4046aac44ade4c5d23fca98d5b1ef75658bd4a188
+              pullPolicy: IfNotPresent
+            env:
+              TZ: America/New_York
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  exec:
+                    command: ["bash", "/protonmail/healthcheck.sh"]
+                  initialDelaySeconds: 60
+                  periodSeconds: 30
+                  timeoutSeconds: 10
+                  failureThreshold: 3
+              readiness: *probe
+
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                  - ALL
+
+            resources:
+              requests:
+                cpu: 10m
+                memory: 256Mi
+              limits:
+                memory: 2Gi
+
+    service:
+      app:
+        primary: true
+        controller: protonmail-bridge
+        ports:
+          imap:
+            port: 143
+          smtp:
+            port: 25
+
+    persistence:
+      data:
+        type: persistentVolumeClaim
+        forceRename: protonmail-bridge
+        accessMode: ReadWriteOnce
+        storageClass: ceph-block
+        size: 5Gi
+        retain: true
+        globalMounts:
+          - path: /root

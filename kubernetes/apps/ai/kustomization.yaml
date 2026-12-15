@@ -9,5 +9,6 @@ resources:
   - hindsight/ks.yaml
   - kubernetes-mcp/ks.yaml
   - open-webui/ks.yaml
+  - protonmail-bridge/ks.yaml
   - mcphub/ks.yaml
   - searxng/ks.yaml
