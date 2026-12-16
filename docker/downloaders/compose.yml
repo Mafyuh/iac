@@ -33,7 +33,7 @@ services:
       - PGID=1000
       - UMASK=002
       - TZ=America/New_York
-    image: ghcr.io/linuxserver/sabnzbd:5.1.3
+    image: ghcr.io/linuxserver/sabnzbd:5.2.0
     ports:
       - "8082:8080"
     restart: unless-stopped
