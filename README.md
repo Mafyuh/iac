@@ -63,7 +63,7 @@ For Secret management I use [Bitwarden Secrets](https://bitwarden.com/products/s
 
 **[GitLeaks](https://github.com/gitleaks/gitleaks)** makes sure before every commit no secrets are exposed, **[GitGuardian](https://www.gitguardian.com/)** makes sure to alert me if something slips through GitLeaks.
 
-Each container image is automatically scanned by **[Trivy](https://trivy.dev/latest/)**, with detected vulnerabilities published to **[Github Security](https://github.com/security)**
+Each container image is automatically scanned by **[Trivy](https://trivy.dev/docs/latest/guide/)**, with detected vulnerabilities published to **[Github Security](https://github.com/security)**
 
 I use **RackNerd** for their very reasonably priced VPS and deploy Docker services that require uptime here. [Tailscale](https://www.tailscale.com/) is used to connect my home network to the various VPS's securely using [Zero Trust architecture](https://en.wikipedia.org/wiki/Zero_trust_architecture).
 
