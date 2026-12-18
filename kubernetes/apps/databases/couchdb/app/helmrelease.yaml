@@ -37,7 +37,7 @@ spec:
           app:
             image:
               repository: mirror.iac.gg/couchdb
-              tag: 3.5.3
+              tag: 3.5.4
               pullPolicy: IfNotPresent
             env:
               COUCHDB_USER: mafyuh
