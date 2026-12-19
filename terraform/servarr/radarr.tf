@@ -93,6 +93,26 @@ resource "radarr_notification_pushover" "pushover" {
   tags                             = []
 }
 
+resource "radarr_notification_emby" "jellyfin" {
+  on_download                      = true
+  on_upgrade                       = true
+  on_rename                        = true
+  on_movie_delete                  = true
+  on_movie_file_delete             = true
+  on_movie_file_delete_for_upgrade = true
+  include_health_warnings          = false
+  name                             = "Jellyfin"
+  host                             = "10.0.0.10"
+  port                             = 8096
+  use_ssl                          = false
+  api_key                          = data.bitwarden-secrets_secret.jellyfin_api_key.value
+  notify                           = false
+  update_library                   = true
+  map_from                         = "/data/Media"
+  map_to                           = "/Media"
+  tags                             = []
+}
+
 resource "radarr_metadata_kodi" "kodi" {
   enable                  = true
   name                    = "Kodi (XBMC) / Emby"

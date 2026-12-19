@@ -53,3 +53,7 @@ data "bitwarden-secrets_secret" "nzblife_api_key" {
 data "bitwarden-secrets_secret" "usenetcrawler_api_key" {
   id = "a3ed8eb4-f63b-4d2c-a965-b50100566510"
 }
+
+data "bitwarden-secrets_secret" "jellyfin_api_key" {
+  id = "73fea9a5-a8d7-430d-99da-b4be00366783"
+}
