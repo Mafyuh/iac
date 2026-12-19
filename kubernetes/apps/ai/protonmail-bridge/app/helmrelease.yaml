@@ -36,7 +36,7 @@ spec:
           app:
             image:
               repository: ghcr.io/dancwilliams/protonmail-bridge-docker
-              tag: v3.27.2@sha256:3c65bc885043124cc8057ae4046aac44ade4c5d23fca98d5b1ef75658bd4a188
+              tag: v3.27.2@sha256:1ef136b0769c5630adb706bf267de1e38a6763da43a545f7e8bac9da3d0011ed
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
