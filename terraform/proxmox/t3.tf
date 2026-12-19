@@ -28,7 +28,7 @@ resource "proxmox_virtual_environment_vm" "t3" {
 
   disk {
     datastore_id = "local-lvm"
-    size         = 30
+    size         = 60
     interface    = "scsi0"
     replicate    = false
   }
