@@ -20,8 +20,7 @@ Homelab infrastructure as code. Kubernetes (Talos + Flux) is the primary platfor
 | `kubernetes/components/`             | Reusable kustomize components: `volsync`, `postgres`, `dragonfly`, `nfs`, `authentik-proxy`      |
 | `kubernetes/flux/`                   | Flux bootstrap, cluster-wide substitutions (`flux/secrets/cluster-*.yaml`)                       |
 | `kubernetes/talos/`                  | Talos node config (talstomize)                                                                   |
-| `docker/<stack>/`                    | Compose stacks deployed by the CD workflow via Ansible                                           |
-| `docker/secret-mappings.yml`         | Env var name to Bitwarden secret UUID, per stack                                                 |
+| `docker/<stack>/`                    | Compose stacks deployed by Dockhand via Hawser agents                                            |
 | `nixos/`                             | Flake for NixOS VMs, synced by comin                                                             |
 | `terraform/`                         | OpenTofu, applied in-cluster by tofu-controller                                                  |
 | `ansible/`                           | Playbooks and roles for VMs                                                                      |
@@ -77,7 +76,8 @@ flux build ks <app> -n <ns> --dry-run --kustomization-file <file> --path ./kuber
 ## Docker
 
 - Each stack in `docker/<stack>/` has a `compose.yaml` or `docker-compose.yml`.
-- Secrets are env vars mapped in `docker/secret-mappings.yml`; the CD workflow writes the `.env` from Bitwarden. Add new vars there by UUID.
+- Dockhand (`kubernetes/apps/default/dockhand/`) syncs stacks from this repo and deploys them through the Hawser agent on each host.
+- Secrets are env vars that Dockhand injects from Bitwarden by name. The Bitwarden secret name must match the variable name.
 
 ## Linting
 

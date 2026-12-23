@@ -8,12 +8,11 @@ That said, some services like **Jellyfin** will likely remain on Docker permanen
 
 - Each subfolder contains a `docker-compose.yml` or `compose.yaml` file for a specific service or stack.
 - Custom Dockerfiles for CI/CD and utility images are in [`Dockerfiles/`](Dockerfiles/README.md).
-- Secrets and environment variable mappings are managed in [`secret-mappings.yml`](secret-mappings.yml).
+
+## 🚀 Deployment
+
+Stacks are deployed by [Dockhand](https://github.com/Finsys/dockhand), which runs in [Kubernetes](../kubernetes/apps/default/dockhand) and syncs the compose files from this repo. Each host runs the [Hawser](hawser/compose.yml) agent, which connects back to Dockhand.
 
 ## 🔐 Secrets Management
 
-Secrets are referenced via environment variables and mapped using [`secret-mappings.yml`](secret-mappings.yml), with actual secret values managed externally via Bitwarden Secrets.
-
-This maps the secrets to the correct stack's `.env` file on [Docker CD workflow](../.github/workflows/CD.yml) runs when the [`deploy-docker.yml`](../ansible/playbooks/deploy-docker.yml) playbook is executed using BWS CLI to retrieve the secret values.
-
-I do this so I don't have to SSH into these hosts for .env updates and can just manage all of them in one file, which is Git-safe as the values you see in [`secret-mappings.yml`](secret-mappings.yml) are just UUID's for secrets which require my `BWS_ACCESS_TOKEN` to lookup.
+Secrets are referenced as environment variables in the compose files. Dockhand reads the values from Bitwarden Secrets by name and injects them at deploy time, so the secret name in Bitwarden has to match the variable name.

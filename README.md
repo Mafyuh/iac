@@ -1,4 +1,3 @@
-[![CD](https://github.com/Mafyuh/iac/actions/workflows/CD.yml/badge.svg)](https://github.com/Mafyuh/iac/actions/workflows/CD.yml)
 [![Ansible](https://github.com/Mafyuh/iac/actions/workflows/ansible-playbooks.yml/badge.svg)](https://github.com/Mafyuh/iac/actions/workflows/ansible-playbooks.yml)
 [![GitLab Mirror](https://img.shields.io/badge/Mirror-GitLab-orange?logo=gitlab)](https://gitlab.com/Mafyuh/iac)
 [![Forgejo Mirror](https://img.shields.io/badge/Mirror-Forgejo-orange?logo=forgejo)](https://git.iac.gg/mafyuh/iac)
@@ -46,12 +45,12 @@ Kubernetes is the primary platform. The cluster runs on bare-metal [Talos Linux]
 
 Legacy VMs are Ubuntu cloned from templates I created with [Packer](https://www.packer.io/). I have been migrating my Ubuntu VMs over to NixOS (see Nix config [here](./nixos)), and going forward all VMs will be NixOS.
 
-To automate infrastructure updates, I use **Github Actions**, which trigger workflows upon changes to this repo. This ensures seamless deployment and maintenance across my homelab:
+Changes to this repo are deployed and maintained across my homelab with these tools:
 
 - **[Flux](https://fluxcd.io/)** manages Continuous Deployment (CD) for Kubernetes, deployed via [Flux Operator](https://fluxcd.control-plane.io/).
-- **[Docker CD Workflow](https://github.com/Mafyuh/iac/blob/main/.github/workflows/CD.yml)** handles Continuous Deployment for Docker services.
+- **[Dockhand](https://github.com/Finsys/dockhand)** handles Continuous Deployment for Docker services, syncing the [compose stacks](./docker) from this repo to each host through its [Hawser](https://github.com/Finsys/hawser) agent.
 - **[Renovate](https://github.com/renovatebot/renovate)** keeps services updated by opening PRs for new versions.
-- **[Ansible](https://github.com/ansible/ansible)** is used to execute playbooks on all of my VMs, automating management and configurations
+- **[Ansible](https://github.com/ansible/ansible)** is used to execute playbooks on all of my VMs through **GitHub Actions**, automating management and configurations
 - [**Comin**](https://github.com/nlewo/comin) keeps NixOS flakes in sync with this repo
 - **[tofu-controller](https://github.com/flux-iac/tofu-controller)** GitOpsifies my [Terraform](./terraform) deployments, letting Flux plan and apply from this repo
 
@@ -97,15 +96,15 @@ I use [Bifrost](https://github.com/maximhq/bifrost) as a model gateway for local
 
 Although I try to self-host everything I can, my infra still relies on the cloud for certain services.
 
-| Service                                                 | Use                                                      | Cost           |
-| ------------------------------------------------------- | -------------------------------------------------------- | -------------- |
-| [Proton](https://proton.me/)                            | IMAP, SMTP, VPN (Pass once there is Autofill Hotkey)     | ~$120/yr       |
-| [Bitwarden](https://bitwarden.com/)                     | Secrets for all tools                                    | Free           |
-| [Backblaze B2](https://www.backblaze.com/cloud-storage) | Offsite backups                                          | ~$5/mo         |
-| [Cloudflare](https://www.cloudflare.com/)               | Domain, DNS, WAF                                         | Free           |
-| [GitHub](https://github.com/)                           | Hosting this repo and continuous integration/deployments | Free           |
-| [RackNerd](https://www.racknerd.com/)                   | RackNerd VPS, runs services such as Forgejo              | ~$60/yr        |
-|                                                         |                                                          | Total: ~$20/mo |
+| Service                                                 | Use                                                  | Cost           |
+| ------------------------------------------------------- | ---------------------------------------------------- | -------------- |
+| [Proton](https://proton.me/)                            | IMAP, SMTP, VPN (Pass once there is Autofill Hotkey) | ~$120/yr       |
+| [Bitwarden](https://bitwarden.com/)                     | Secrets for all tools                                | Free           |
+| [Backblaze B2](https://www.backblaze.com/cloud-storage) | Offsite backups                                      | ~$5/mo         |
+| [Cloudflare](https://www.cloudflare.com/)               | Domain, DNS, WAF                                     | Free           |
+| [GitHub](https://github.com/)                           | Hosting this repo and continuous integration         | Free           |
+| [RackNerd](https://www.racknerd.com/)                   | RackNerd VPS, runs services such as Forgejo          | ~$60/yr        |
+|                                                         |                                                      | Total: ~$20/mo |
 
 ## 🧑‍💻 **Getting Started**
 
