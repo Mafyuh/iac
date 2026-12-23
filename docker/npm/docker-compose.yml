@@ -11,6 +11,12 @@ services:
     volumes:
       - /docker/appdata/nginx/data:/data
       - /docker/appdata/nginx/letsencrypt:/etc/letsencrypt
+    healthcheck:
+      test: ["CMD", "/usr/bin/check-health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     restart: unless-stopped
 
   fail2ban:
@@ -49,6 +55,20 @@ services:
     image: mirror.iac.gg/cloudflare/cloudflared@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4
     command: tunnel --no-autoupdate run --token $CF_TOKEN
     container_name: cloudflared
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "cloudflared",
+          "tunnel",
+          "--metrics",
+          "127.0.0.1:20241",
+          "ready",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
 
   tailscale:
     image: tailscale/tailscale:v1.106.6
@@ -72,6 +92,12 @@ services:
       - NET_ADMIN
       - SYS_MODULE
     network_mode: host
+    healthcheck:
+      test: ["CMD", "tailscale", "status", "--peers=false"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     restart: unless-stopped
 
 volumes:

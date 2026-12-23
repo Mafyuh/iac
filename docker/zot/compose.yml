@@ -33,6 +33,19 @@ services:
     depends_on:
       zot-credentials:
         condition: service_completed_successfully
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "/usr/local/bin/zot-linux-amd64",
+          "healthcheck",
+          "--url",
+          "http://127.0.0.1:5000/readyz",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
     logging:
       driver: "json-file"
       options:
