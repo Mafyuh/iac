@@ -40,8 +40,7 @@ spec:
             image:
               repository: ghcr.io/recyclarr/recyclarr
               tag: 9.2.0
-            command: ["/app/recyclarr/recyclarr"]
-            args: ["sync"]
+            args: ["recyclarr", "sync"]
             env:
               TZ: America/New_York
               SONARR_API_KEY:
