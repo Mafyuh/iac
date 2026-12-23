@@ -41,6 +41,12 @@ kind: KubeNodeConfig
 taints:
   $patch: delete
 ---
+apiVersion: v1alpha1
+kind: KubeletConfig
+config:
+  imageGCHighThresholdPercent: 70
+  imageGCLowThresholdPercent: 60
+---
 # Configure kube-apiserver.
 apiVersion: v1alpha1
 kind: KubeAPIServerConfig
