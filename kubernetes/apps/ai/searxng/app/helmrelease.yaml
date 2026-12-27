@@ -23,7 +23,7 @@ spec:
           app:
             image:
               repository: mirror.iac.gg/searxng/searxng
-              tag: 2026.12.22-3d7dbb6a3@sha256:56b2e6d3c3d1ba7dc91d85404a84fadf9138e7ccb88bdd55571f2840390354e6
+              tag: 2026.12.26-b034a411c@sha256:216ae17db1caa62c0c18cb1c9484d5752238b697464fc6fe3d4151ba0aef0866
               pullPolicy: IfNotPresent
             env:
               PUID: "1000"
