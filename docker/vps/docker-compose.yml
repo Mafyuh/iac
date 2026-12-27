@@ -134,7 +134,7 @@ services:
       - racknerd
 
   databasus:
-    image: docker.io/databasus/databasus:v3.84.0
+    image: docker.io/databasus/databasus:v3.86.0
     container_name: databasus
     volumes:
       - databasus_data:/databasus-data
