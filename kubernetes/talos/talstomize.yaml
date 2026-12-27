@@ -5,14 +5,14 @@ clusterName: optiplex-k8s
 controlPlaneEndpoint: https://10.0.0.150:6443
 # renovate: depName=ghcr.io/siderolabs/kubelet datasource=docker
 kubernetesVersion: v1.37.4
+# renovate: depName=siderolabs/talos datasource=github-releases
+talosVersion: v1.14.9
 secrets: ./talsecret.sops.yaml
 dnsDomain: cluster.local
 additionalSubjectAltNames:
   - 127.0.0.1
 
 installer:
-  # renovate: depName=siderolabs/talos datasource=github-releases
-  talosVersion: v1.14.9
   schematic:
     customization:
       extraKernelArgs:
