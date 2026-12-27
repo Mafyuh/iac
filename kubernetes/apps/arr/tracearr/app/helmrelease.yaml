@@ -101,6 +101,8 @@ spec:
               - timescaledb.license=timescale
               - -c
               - shared_buffers=256MB
+              - -c
+              - max_locks_per_transaction=4096
             env:
               POSTGRES_USER: tracearr
               POSTGRES_DB: tracearr
