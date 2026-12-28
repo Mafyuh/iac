@@ -32,7 +32,7 @@ spec:
           app:
             image:
               repository: ghcr.io/home-operations/radarr
-              tag: 7.1.2.11103
+              tag: 7.2.0.11156
               pullPolicy: IfNotPresent
             env:
               TZ: "America/New_York"
