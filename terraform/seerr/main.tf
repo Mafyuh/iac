@@ -17,7 +17,7 @@ terraform {
   required_providers {
     seerr = {
       source  = "registry.opentofu.org/josh-archer/seerr"
-      version = "2.5.0"
+      version = "2.5.2"
     }
     bitwarden-secrets = {
       source  = "registry.terraform.io/bitwarden/bitwarden-secrets"
