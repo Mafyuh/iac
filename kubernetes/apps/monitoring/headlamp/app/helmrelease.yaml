@@ -13,6 +13,11 @@ spec:
     replicaCount: 1
     config:
       watchPlugins: true
+      extraArgs:
+        - -kubeconfig=/headlamp/kubeconfig/config
+
+    clusterRoleBinding:
+      create: true
 
     ingress:
       enabled: false
@@ -50,7 +55,7 @@ spec:
             readOnly: false
 
     volumeMounts:
-      - mountPath: "/home/headlamp/.config/Headlamp/kubeconfigs/"
+      - mountPath: /headlamp/kubeconfig
         name: kubeconfig
         readOnly: true
     volumes:
