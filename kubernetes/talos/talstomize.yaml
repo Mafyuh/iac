@@ -6,7 +6,7 @@ controlPlaneEndpoint: https://10.0.0.150:6443
 # renovate: depName=ghcr.io/siderolabs/kubelet datasource=docker
 kubernetesVersion: v1.37.4
 # renovate: depName=siderolabs/talos datasource=github-releases
-talosVersion: v1.14.9
+talosVersion: v1.15.0
 secrets: ./talsecret.sops.yaml
 dnsDomain: cluster.local
 additionalSubjectAltNames:

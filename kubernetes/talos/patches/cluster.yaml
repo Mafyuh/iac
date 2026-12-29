@@ -60,10 +60,10 @@ kind: KubeProxyConfig
 enabled: false
 ---
 # Configure etcd
-cluster:
-  etcd:
-    advertisedSubnets:
-      - 10.0.0.0/24
+apiVersion: v1alpha1
+kind: EtcdMemberConfig
+advertisedSubnets:
+  - 10.0.0.0/24
 ---
 # Configure kube-controller-manager metrics
 apiVersion: v1alpha1
