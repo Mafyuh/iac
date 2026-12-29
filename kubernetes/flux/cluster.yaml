@@ -36,7 +36,7 @@ spec:
               PUBLIC_DOMAIN: "${PUBLIC_DOMAIN}"
               LOCAL_DOMAIN: "${LOCAL_DOMAIN}"
               NEW_DOMAIN: "${NEW_DOMAIN}"
-              NAS_IP: "${NAS_IP}"
+              NAS_IP: "10.0.0.10"
           patches:
             - patch: |-
                 apiVersion: helm.toolkit.fluxcd.io/v2

@@ -51,7 +51,7 @@ jobs:
         run: |
           flate diff all \
             --path "${{ matrix.cluster_path }}" \
-            --base "${{ github.event.pull_request.base.sha }}" \
+            --base "HEAD^1" \
             --no-progress \
             -o github > diff.txt
           {
