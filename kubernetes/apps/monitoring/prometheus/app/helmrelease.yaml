@@ -107,6 +107,7 @@ spec:
           promoteResourceAttributes:
             - rustfs.cluster.id
         serviceMonitorSelectorNilUsesHelmValues: false
+        ruleSelectorNilUsesHelmValues: false
         podMonitorSelectorNilUsesHelmValues: false
         configMaps:
           - website-monitoring-targets

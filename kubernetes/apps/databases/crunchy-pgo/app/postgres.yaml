@@ -87,6 +87,8 @@ spec:
       databases: ["dockhand"]
     - name: hindsight
       databases: ["hindsight"]
+    - name: datarr
+      databases: ["datarr"]
   backups:
     pgbackrest:
       configuration:
