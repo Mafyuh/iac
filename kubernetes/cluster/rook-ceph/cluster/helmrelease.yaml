@@ -18,6 +18,9 @@ spec:
     monitoring:
       enabled: true
       createPrometheusRules: true
+      prometheusRuleOverrides:
+        CephNodeNetworkPacketDrops:
+          for: 15m
     toolbox:
       enabled: true
     cephClusterSpec:
