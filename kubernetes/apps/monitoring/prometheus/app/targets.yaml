@@ -5,11 +5,10 @@ metadata:
   name: website-monitoring-targets
   namespace: monitoring
 data:
-  targets.yml: ENC[AES256_GCM,data:lSYB+ogQZWE5D/+ETnxtDegmFCQIga0w2HZF2tz3m51XS6UFUySIv6dY4j3jUJnIhMJP/qEoANvgr56039rp2YgAJnFO9sWhltX0gl3qvQK7OI3XTxk17sHWL9B/ykUReefYWwj/34rEUQ/LdQUMePwIgXxZvQImemmmw3dNzLtlQ1nR4GfRG6GiRQvPW7iCNDXcfL/5oOler+4=,iv:2mn5Xa2K4U4KjcIKwzB3OfA8IdFaAy/zk1X5CXpCOXg=,tag:ckRxKKL1GdW3Rx+A4O4l6g==,type:str]
+  targets.yml: ENC[AES256_GCM,data:VsmWXRdRdpyiJSwIcjOQugpaqsBt2mW8M4dvBD7HWJ9IJ3AzSVrEkwsswC4vVGadZ2sKp3UfT0+4tUqjoNxQ5dmsQI1qmRTxdy+GFnZ8uVg=,iv:S7oFtlgUIeB/inee24uuhKaH22gUNuxuuAGSs/DLghs=,tag:2sEuZraqUcTfpV0o2IT6AQ==,type:str]
 sops:
   age:
-    - recipient: age18z6wevr8ze5azvq7nfty3l29s7887l8n5mefr64avhlthtr4uvnqw90nfs
-      enc: |
+    - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
         YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBsQ3BWc1FBUjNSYUhoTHdQ
         WFpXTU5SVmVISk4xWWdzK1VaQkd1bDFiYkVzCldZa0ZxZmlVNzlYK3ZHaGVtZ0FK
@@ -17,7 +16,8 @@ sops:
         TEE4S29RY1Vmb1F5UEZDNDk2am5KVVUKSEVH409JMV2B33pLH/cOgKlq4n5zNp0J
         +0FYM+gFU3tfCBsQNbr1kNlngwm3n6unRW+gtZTRZ4NKpS38DYfLLQ==
         -----END AGE ENCRYPTED FILE-----
-  lastmodified: "2025-12-12T03:45:04Z"
-  mac: ENC[AES256_GCM,data:BYqanb3qkjs9t8mGPdbl+dXrWEzA73NVv4whQqUNus2UBo+qO1ihVPzDqfagqBjMUMRXj7qqZXg3V3/7sn/l1jARAOujBbEVgZj3mNLeDrqkvDxS3wcbnFyUJWX4nTJgb3ho9yrPBA6K456r3cW+7g4GeQwyPoVICvP2HO+qSXk=,iv:7FwtkTftcvwjLkNzpwTIbZ+A51YeRQXtHjm47Sab5Ig=,tag:A+C+9eXSc1/CzFImk80OYA==,type:str]
+      recipient: age18z6wevr8ze5azvq7nfty3l29s7887l8n5mefr64avhlthtr4uvnqw90nfs
   encrypted_regex: ^(data|stringData)$
-  version: 3.11.0
+  lastmodified: "2026-12-31T21:45:31Z"
+  mac: ENC[AES256_GCM,data:SIcPnw9Dd0kL7FEGyR7Zc0zjBiTzLCZkHoxGxlahKoTkGTDFJovpvImrC3nWmDG4fOOpID+UCob/2AfF28WzHZ8PJMDC1IMy0yZyqqSiHYexfMJgIuYtQDI9r3wwh5LU9ysRCKn8b2Eo6ifB+CoBhEYnmXw8huRZY+SdzkEDJ3Y=,iv:xNXUbnrviXjAxtcnp17L7wvAi9NGb77KxFNENXBDCGk=,tag:eSXJCfUfL5RzyK19bh9GTg==,type:str]
+  version: 3.13.3
