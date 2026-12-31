@@ -25,7 +25,7 @@ resource "proxmox_virtual_environment_vm" "ollama" {
 
   # VM Memory Settings
   memory {
-    dedicated = 16384
+    dedicated = 6144
   }
 
   # VM Network Settings
