@@ -39,7 +39,7 @@ services:
       timeout: 5s
       retries: 3
       start_period: 60s
-    image: ghcr.io/linuxserver/sabnzbd:5.2.0
+    image: ghcr.io/linuxserver/sabnzbd:5.2.1
     ports:
       - "8082:8080"
     restart: unless-stopped
