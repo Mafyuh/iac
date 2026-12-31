@@ -5,7 +5,7 @@ metadata:
   name: website-monitoring-targets
   namespace: monitoring
 data:
-  targets.yml: ENC[AES256_GCM,data:VsmWXRdRdpyiJSwIcjOQugpaqsBt2mW8M4dvBD7HWJ9IJ3AzSVrEkwsswC4vVGadZ2sKp3UfT0+4tUqjoNxQ5dmsQI1qmRTxdy+GFnZ8uVg=,iv:S7oFtlgUIeB/inee24uuhKaH22gUNuxuuAGSs/DLghs=,tag:2sEuZraqUcTfpV0o2IT6AQ==,type:str]
+  targets.yml: ENC[AES256_GCM,data:B90um1exTivDo6qKfDtxZqy6s1aEhonnwne0ZX5U0cFpXQpy/K1a02TARS+g5fRdf4Fyd3qpmaYlxudMzYpgNgks,iv:6HvedO0CpyCNGTOJIPFeD0kswkXaVvoePKlDPKW80mE=,tag:xR8XyUL49++rNDzKos/2bQ==,type:str]
 sops:
   age:
     - enc: |
@@ -18,6 +18,6 @@ sops:
         -----END AGE ENCRYPTED FILE-----
       recipient: age18z6wevr8ze5azvq7nfty3l29s7887l8n5mefr64avhlthtr4uvnqw90nfs
   encrypted_regex: ^(data|stringData)$
-  lastmodified: "2026-12-31T21:45:31Z"
-  mac: ENC[AES256_GCM,data:SIcPnw9Dd0kL7FEGyR7Zc0zjBiTzLCZkHoxGxlahKoTkGTDFJovpvImrC3nWmDG4fOOpID+UCob/2AfF28WzHZ8PJMDC1IMy0yZyqqSiHYexfMJgIuYtQDI9r3wwh5LU9ysRCKn8b2Eo6ifB+CoBhEYnmXw8huRZY+SdzkEDJ3Y=,iv:xNXUbnrviXjAxtcnp17L7wvAi9NGb77KxFNENXBDCGk=,tag:eSXJCfUfL5RzyK19bh9GTg==,type:str]
+  lastmodified: "2026-12-31T21:48:04Z"
+  mac: ENC[AES256_GCM,data:ZCnoqz0v1ER/twu0+9btfNCMnB3HAmaVs7mJ6DdTVXU4gPWYXQOw7Z5N3yqsGCItv388lmA1uNgy2Tmp6Ms+zJUlgYD1mbQ3IXB5L+/bwmVGGVvE+L8PeZKIFqV9MEoz7o+olhisK68tJgqmj9yvCKs+kAXJCXlefXnS73uqMa0=,iv:xE5WxA7wSuDoOjYbQwViYrXnGIYLvXHCNWIsOfgg7BM=,tag:TkCpEarPzBvx/WcxDoIwZQ==,type:str]
   version: 3.13.3
