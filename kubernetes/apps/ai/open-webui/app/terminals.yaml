@@ -42,7 +42,7 @@ spec:
           app:
             image:
               repository: ghcr.io/open-webui/open-terminal
-              tag: 0.19.4@sha256:348666ae902584b3945156006965034d5e9007548d9f252a53c587c0a316457b
+              tag: 0.19.5@sha256:43bb2250af7aaab15461a22c0533a7174b05598ae2510fc48795cb3f211b5ee7
               pullPolicy: IfNotPresent
             env:
               TZ: America/New_York
